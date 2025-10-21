@@ -1,7 +1,0 @@
-*.log
-*.class
-target/
-build/
-.idea/
-*.iml
-.vscode/
