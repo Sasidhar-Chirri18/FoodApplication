@@ -1,36 +1,41 @@
-<%@ page import="java.sql.*, java.time.LocalDateTime, java.time.format.DateTimeFormatter, com.foodapps.DataBase.ConnectionFactory, com.foodapps.model.User" %>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page
+	import="java.sql.*, java.time.LocalDateTime, java.time.format.DateTimeFormatter, com.foodapps.DataBase.ConnectionFactory, com.foodapps.model.User"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Order Successful</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            margin-top: 100px;
-        }
-        .success {
-            font-size: 1.6em;
-            color: green;
-            margin-bottom: 20px;
-        }
-        a {
-            background-color: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-        a:hover {
-            background-color: #0056b3;
-        }
-    </style>
+<title>Order Successful</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f4f4;
+	text-align: center;
+	margin-top: 100px;
+}
+
+.success {
+	font-size: 1.6em;
+	color: green;
+	margin-bottom: 20px;
+}
+
+a {
+	background-color: #007bff;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-decoration: none;
+}
+
+a:hover {
+	background-color: #0056b3;
+}
+</style>
 </head>
 <body>
 
-<%
+	<%
     //Retrieve logged-in user
     User user = (User) session.getAttribute("user");
     if (user == null) {
@@ -87,8 +92,11 @@
     }
 %>
 
-<div class="success">✅ Payment Successful! Your order has been placed successfully, <%= userName %>!</div>
-<a href="RestaurantMain.jsp">Back to Home</a>
+	<div class="success">
+		✅ Payment Successful! Your order has been placed successfully,
+		<%= userName %>!
+	</div>
+	<a href="RestaurantMain.jsp">Back to Home</a>
 
 </body>
 </html>

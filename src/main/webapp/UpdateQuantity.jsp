@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*, com.foodapps.DataBase.ConnectionFactory" %>
+<%@ page import="java.sql.*, com.foodapps.DataBase.ConnectionFactory"%>
 <%
     String cartIdStr = request.getParameter("cart_id");
     String quantityStr = request.getParameter("quantity");
