@@ -1,5 +1,6 @@
 <!-- profile.jsp -->
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.foodapps.model.User" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,13 +31,26 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="profile-box">
-            <h2>User Profile</h2>
-            <p><strong>Name:</strong> King</p>
-            <p><strong>Email:</strong> king@gmail.com</p>
-            <p><strong>Phone:</strong> +911818181818</p>
-        </div>
+<%
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect("Login.jsp");
+            return;
+        }
+    %>
+
+    <div class="profile-box">
+        <h2>User Profile</h2>
+        <p><strong>Name:</strong> <%= user.getUserName() %></p>
+        <p><strong>Email:</strong> <%= user.getEmail() %></p>
+        <p><strong>Phone:</strong> <%= user.getMobile() %></p>
+        <p><strong>Address:</strong> <%= user.getAddress() != null ? user.getAddress() : "Not provided" %></p>
+        <p><strong>Role:</strong> <%= user.getRole() != null ? user.getRole() : "User" %></p>
+
+        <form action="Logout" method="post">
+            <button type="submit">Logout</button>
+        </form>
     </div>
+    
 </body>
 </html>

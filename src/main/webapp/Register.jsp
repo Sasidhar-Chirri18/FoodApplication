@@ -157,7 +157,7 @@ input[type="button"]:hover {
                 return false;
             }
 
-            return true; // Allow form submission
+            return true; 
         }
 
         function redirectToLogin() {

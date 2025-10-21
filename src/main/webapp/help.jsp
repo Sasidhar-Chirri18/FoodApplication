@@ -11,7 +11,7 @@
             color: white; 
         }
         .container { width: 80%; margin: auto; padding: 20px; }
-        h2 { color: white; } /* Changed Help & FAQs to white */
+        h2 { color: white; } 
         .faq { background: #fff; padding: 15px; margin-bottom: 10px; border-radius: 5px; color: black; }
         .faq h3 { color: #3498db; }
     </style>

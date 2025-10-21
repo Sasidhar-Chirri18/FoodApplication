@@ -1,5 +1,6 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page import="java.util.*, java.sql.*, com.foodapps.DataBase.ConnectionFactory" %>
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +32,7 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            margin: 10px 10px 60px 10px;
+            margin: 20px;
         }
         .menu-item {
             background-color: #fff;
@@ -48,17 +49,18 @@
         }
         .menu-item img {
             width: 100%;
-            height: auto;
+            height: 170px;
             border-radius: 8px;
+            object-fit: cover;
         }
         .item-name {
-            font-size: 1.5em;
+            font-size: 1.3em;
             font-weight: bold;
             margin: 10px 0;
         }
         .item-price {
             color: #ff6347;
-            font-size: 1.2em;
+            font-size: 1.1em;
             margin: 10px 0;
         }
         .item-rating {
@@ -87,10 +89,8 @@
             background-color: #333;
             color: #fff;
             text-align: center;
-            padding: 5px;
-            position: fixed;
-            width: 100%;
-            bottom: 0;
+            padding: 10px;
+            margin-top: 40px;
         }
     </style>
 </head>
@@ -98,83 +98,60 @@
 
 <header>
     <h1>Taste the Difference at Our Restaurant</h1>
-
     <div class="restaurant-info">
         <p>Status: Open | Restaurant ID: 12345</p>
     </div>
 </header>
 
+<%
+	// import java.com.foodapps.DataBase.ConnectionFactory;
+	List<Map<String, String>> menuItems = new ArrayList<>();
+
+	try{
+		ResultSet rs = ConnectionFactory.menuDataFetching();
+		
+		while(rs.next()){
+			System.out.println(rs.getString("description"));
+			Map<String, String> hm = new HashMap<>();
+			hm.put("menu_id", ""+rs.getInt("menu_id"));
+			hm.put("res_id", "" + rs.getInt("rest_id"));
+			hm.put("name", rs.getString("item_name"));
+			hm.put("desc", rs.getString("description"));
+			hm.put("price", rs.getString("price"));
+			hm.put("rating", rs.getString("rating"));
+		    hm.put("img", rs.getString("img"));
+			//hm.put("availability", "" + rs.getInt("available"));
+			
+			menuItems.add(hm);
+		}
+	}
+	catch(Exception e){
+		System.out.println("Hai");
+	}
+   
+
+%>
+
 <div class="menu-container">
-    <!-- Menu Item 1 -->
-    <div class="menu-item">
-        <img src="https://www.whiskaffair.com/wp-content/uploads/2021/10/Andhra-Chicken-Curry-2-1.jpg" alt="Grilled Chicken Curry">
-        <div class="item-name">Grilled Chicken Curry</div>
-        <div class="item-price">Rs. 85.99</div>
-        <div class="item-rating">★ 4.6</div>
-        <div class="item-description">
-            A fresh and healthy salad with grilled chicken, vegetables, and a tangy vinaigrette.
+    <% for (Map<String, String> item : menuItems) { %>
+        <div class="menu-item">
+            <img src="<%= item.get("img") %>" alt="<%= item.get("name") %>">
+            <div class="item-name"><%= item.get("name") %></div>
+            <div class="item-price"><%= item.get("price") %></div>
+            <div class="item-rating"><%= item.get("rating") %></div>
+            <div class="item-description"><%= item.get("desc") %></div>
+            
+    <form action="AddToCart.jsp" method="post">
+    <input type="hidden" name="menu_id" value="<%= item.get("menu_id") %>">
+    <input type="hidden" name="res_id" value="<%= item.get("res_id") %>">
+    <input type="hidden" name="item_name" value="<%= item.get("name") %>">
+    <input type="hidden" name="price" value="<%= item.get("price") %>">
+    <input type="hidden" name="img" value="<%= item.get("img") %>">
+    <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+</form>
+     
         </div>
-        <form action="Cart.jsp" method="post">
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
-        </form>
-    </div>
-
-    <!-- Menu Item 2 -->
-    <div class="menu-item">
-        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445" alt="Paneer Butter Masala">
-        <div class="item-name">Paneer Butter Masala</div>
-        <div class="item-price">Rs. 120.50</div>
-        <div class="item-rating">★ 4.8</div>
-        <div class="item-description">
-            Creamy paneer cooked in a rich tomato-based gravy with Indian spices.
-        </div>
-        <form action="Cart.jsp" method="post">
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
-        </form>
-    </div>
-
-    <!-- Menu Item 3 -->
-    <div class="menu-item">
-        <img src="https://media.istockphoto.com/id/1355635210/photo/pilau-or-vegetable-biryani.jpg?s=2048x2048&w=is&k=20&c=ihpP4WvKu0-L75ywk5TNRyX6R_TByj_hofRwN7_zRC8=" alt="Veg Biryani">
-        <div class="item-name">Veg Biryani</div>
-        <div class="item-price">Rs. 100.00</div>
-        <div class="item-rating">★ 4.5</div>
-        <div class="item-description">
-            Aromatic basmati rice cooked with fresh vegetables and authentic spices.
-        </div>
-       <form action="Cart.jsp" method="post">
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
-        </form>
-    </div>
-
-    <!-- Menu Item 4 -->
-    <div class="menu-item">
-        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cheese Pizza">
-        <div class="item-name">Cheese Pizza</div>
-        <div class="item-price">Rs. 250.00</div>
-        <div class="item-rating">★ 4.7</div>
-        <div class="item-description">
-            Classic cheese pizza with a crispy crust and gooey mozzarella topping.
-        </div>
-        <form action="Cart.jsp" method="post">
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
-        </form>
-    </div>
-
-    <!-- Menu Item 5 -->
-    <div class="menu-item">
-        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Chocolate Brownie">
-        <div class="item-name">Chocolate Brownie</div>
-        <div class="item-price">Rs. 80.00</div>
-        <div class="item-rating">★ 4.9</div>
-        <div class="item-description">
-            Warm, fudgy chocolate brownie served with a scoop of vanilla ice cream.
-        </div>
-        <form action="Cart.jsp" method="post">
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
-        </form>
-        
-    </div>
+    <% } %>
 </div>
 
 <footer>

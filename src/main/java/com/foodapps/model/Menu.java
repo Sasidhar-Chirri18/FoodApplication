@@ -6,23 +6,26 @@ public class Menu {
 	private String item_name;
 	private String description;
 	private float price;
-	private boolean available;
-	public Menu(int menu_id, int rest_id, String item_name, String description, float price, boolean available) {
+	private float rating;
+	private String img;
+	public Menu(int menu_id, int rest_id, String item_name, String description, float price, float rating, String img) {
 		super();
 		this.menu_id = menu_id;
 		this.rest_id = rest_id;
 		this.item_name = item_name;
 		this.description = description;
 		this.price = price;
-		this.available = available;
+		this.rating = rating;
+		this.img = img;
 	}
-	public Menu(int menu_id,String item_name, String description, float price, boolean available) {
+	public Menu(int menu_id,String item_name, String description, float price, float rating, String img) {
 		// TODO Auto-generated constructor stub
 		this.menu_id = menu_id;
 		this.item_name = item_name;
 		this.description = description;
 		this.price = price;
-		this.available = available;
+		this.rating = rating;
+		this.img = img;
 	}
 	public Menu(){
 		super();
@@ -57,15 +60,22 @@ public class Menu {
 	public void setPrice(float price) {
 		this.price = price;
 	}
-	public boolean isAvailable() {
-		return available;
+	public float getRating() {
+		return rating;
 	}
-	public void setAvailable(boolean available) {
-		this.available = available;
+	public void setRating(float rating) {
+		this.rating = rating;
 	}
+	public String getImg() {
+		return img;
+	}
+	public void setImg(String img) {
+		this.img = img;
+	}
+	
 	@Override
 	public String toString() {
-		return menu_id +" " + item_name + " "+ description + " " + price + " " + available;
+		return menu_id +" " + item_name + " "+ description + " " + price + " " + rating + " " + img;
 	}
 
 }

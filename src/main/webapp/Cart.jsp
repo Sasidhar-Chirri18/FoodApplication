@@ -1,4 +1,5 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.sql.*, java.util.*, com.foodapps.DataBase.ConnectionFactory" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,6 +51,26 @@
             color: #ff6347;
             font-size: 1.1em;
         }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .quantity-btn:hover {
+            background-color: #0056b3;
+        }
+        .quantity {
+            margin: 0 10px;
+            font-size: 1.1em;
+        }
         .remove-btn {
             background-color: #dc3545;
             color: white;
@@ -58,9 +79,6 @@
             cursor: pointer;
             border-radius: 5px;
             font-size: 1em;
-        }
-        .remove-btn:hover {
-            background-color: #c82333;
         }
         .checkout-btn {
             background-color: #28a745;
@@ -72,10 +90,14 @@
             font-size: 1em;
             display: block;
             margin: 20px auto;
-            text-align: center;
         }
-        .checkout-btn:hover {
-            background-color: #218838;
+        #checkout-details {
+            display: none;
+            margin-top: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
         footer {
             background-color: #333;
@@ -86,17 +108,6 @@
             width: 100%;
             bottom: 0;
         }
-        #checkout-details {
-            display: none;
-            margin-top: 20px;
-            background-color: white;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-        #checkout-details p {
-            font-size: 1.1em;
-        }
     </style>
 </head>
 <body>
@@ -106,32 +117,58 @@
 </header>
 
 <div class="container">
-    <!-- Example Cart Items -->
+    <%
+        double totalPrice = 0.0;
+        int totalItems = 0;
+
+        try {
+            Connection con = ConnectionFactory.requestConnection();
+            String sql = "SELECT * FROM cart";
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                int cartId = rs.getInt("cart_id");
+                int quantity = rs.getInt("quantity");
+                double price = rs.getDouble("price");
+                double itemTotal = price * quantity;
+                totalPrice += itemTotal;
+                totalItems++;
+    %>
+
     <div class="cart-item">
-        <img src="https://www.whiskaffair.com/wp-content/uploads/2021/10/Andhra-Chicken-Curry-2-1.jpg" alt="Grilled Chicken Curry">
+        <img src="<%= rs.getString("img") %>" alt="<%= rs.getString("item_name") %>">
         <div class="cart-item-details">
-            <div class="cart-item-name">Grilled Chicken Curry</div>
-            <div class="cart-item-price">Rs. 85.99</div>
+            <div class="cart-item-name"><%= rs.getString("item_name") %></div>
+            <div class="cart-item-price">Rs. <%= itemTotal %></div>
+            <div class="quantity-controls">
+                <button class="quantity-btn" onclick="updateQuantity(<%= cartId %>, -1)">−</button>
+                <span class="quantity" id="qty-<%= cartId %>"><%= quantity %></span>
+                <button class="quantity-btn" onclick="updateQuantity(<%= cartId %>, 1)">+</button>
+            </div>
         </div>
-        <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+        <form action="RemoveFromCart.jsp" method="post">
+            <input type="hidden" name="cart_id" value="<%= cartId %>">
+            <button type="submit" class="remove-btn">Remove</button>
+        </form>
     </div>
-    
-    <div class="cart-item">
-        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Chocolate Brownie">
-        <div class="cart-item-details">
-            <div class="cart-item-name">Chocolate Brownie</div>
-            <div class="cart-item-price">Rs. 80.00</div>
-        </div>
-        <button class="remove-btn" onclick="removeItem(this)">Remove</button>
-    </div>
-    
+
+    <%
+            }
+            con.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    %>
+
     <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
 
-    <!-- Checkout Details -->
     <div id="checkout-details">
-        <p><strong>Total Items:</strong> 2</p>
-        <p><strong>Total Price:</strong> Rs. 165.99</p>
-        <button class="checkout-btn">Confirm Order</button>
+        <p><strong>Total Items:</strong> <%= totalItems %></p>
+        <p><strong>Total Price:</strong> Rs. <%= String.format("%.2f", totalPrice) %></p>
+        <form action="ConfirmOrder.jsp" method="post">
+            <button type="submit" class="checkout-btn">Confirm Order</button>
+        </form>
     </div>
 </div>
 
@@ -140,16 +177,21 @@
 </footer>
 
 <script>
-    // Remove item from cart
-    function removeItem(button) {
-        var cartItem = button.parentElement;
-        cartItem.remove();
-    }
+function updateQuantity(cartId, change) {
+    const qtyElem = document.getElementById('qty-' + cartId);
+    let newQty = parseInt(qtyElem.innerText) + change;
+    if (newQty < 1) newQty = 1;
+    qtyElem.innerText = newQty;
 
-    // Show checkout details
-    function proceedToCheckout() {
-        document.getElementById('checkout-details').style.display = 'block';
-    }
+    // Send update to database
+    fetch('UpdateQuantity.jsp?cart_id=' + cartId + '&quantity=' + newQty)
+        .then(response => response.text())
+        .then(() => location.reload()); 
+}
+
+function proceedToCheckout() {
+    document.getElementById('checkout-details').style.display = 'block';
+}
 </script>
 
 </body>

@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to Our Restaurant</title>
   <style>
-    /* General Body Styling */
     body {
       font-family: Arial, sans-serif;
       background-image:url("https://c8.alamy.com/comp/2EHC9BG/starbucks-india-a-tata-alliance-in-mumbai-airport-terminal-2EHC9BG.jpg");
@@ -24,7 +23,6 @@
       background-position: center;
     }
 
-    /* Container for the content */
     .content {
       background-color: white;
       padding: 40px 30px;
@@ -91,8 +89,6 @@
 <body>
 
   <div class="content">
-    <!-- Restaurant Logo Section -->
-
     <!-- Welcome Message -->
     <h1>Taste the Difference at Our Restaurant!</h1>
     <p>Savor an exceptional dining experience with us - we are thrilled to serve you!</p>

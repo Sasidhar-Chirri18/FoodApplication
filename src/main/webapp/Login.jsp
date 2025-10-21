@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <style>
-        /* General Reset */
+
         * {
             margin: 0;
             padding: 0;
@@ -113,15 +113,15 @@
             
             if (email === '' || password === '') {
                 alert('Both fields are required!');
-                return false; // Prevent form submission
+                return false; 
             }
             
             if (password.length < 6) {
                 alert('Password must be at least 6 characters long!');
-                return false; // Prevent form submission
+                return false; 
             }
 
-            return true; // Allow form submission
+            return true; 
         }  
     </script>
 </head>
